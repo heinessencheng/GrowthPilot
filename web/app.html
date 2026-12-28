@@ -1,0 +1,66 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GrowthPilot · 淘宝转化实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#17243a;font:14px/1.65 system-ui,"Microsoft YaHei",sans-serif}header{background:#122341;color:white;padding:18px 5%;display:flex;gap:24px;align-items:center;flex-wrap:wrap}strong{font-size:22px;letter-spacing:-.6px}i{color:#68e0c1}button,select,input{font:inherit;border:1px solid #dae0eb;border-radius:8px;background:white;padding:8px 13px;color:inherit;cursor:pointer}header button{background:none;border:0;color:#c6d2ea}button.on,button:hover{background:#315fe3;color:white}main,footer{width:min(1120px,92%);margin:25px auto}section{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}h1{font-size:26px;margin:0}h2{font-size:17px;margin:0 0 12px}small,footer,label{color:#64748b;font-size:13px}article{background:white;border:1px solid #e2e7ef;border-radius:15px;padding:22px;min-width:0}.grid,.pair{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:18px 0}.pair{grid-template-columns:1.16fr 1fr}b{display:block;font-size:29px;font-variant-numeric:tabular-nums;margin:4px 0}em{font-style:normal;color:#135e54;background:#def6ed;border-radius:6px;padding:4px 8px}aside{padding:18px;background:#e6edff;color:#2047a4;border-radius:12px;margin:16px 0}p{margin:12px 0}table{width:100%;text-align:right;border-collapse:collapse}td,th{padding:11px 4px;border-bottom:1px solid #edf0f6}td:first-child,th:first-child{text-align:left}th{color:#64748b;font-size:12px}.bar{background:#edf1fa;height:10px;border-radius:5px;margin:6px 0 18px}.bar div{height:100%;border-radius:5px}.chart{display:flex;gap:3%;height:200px;align-items:end;text-align:center;margin:24px 0 12px}.chart div{flex:1;background:#416be8;border-radius:6px 6px 0 0;color:white;font-size:12px;padding-top:4px}input{width:105px;display:block}a{color:#305bd6}footer{padding-bottom:20px} @media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}header{gap:3px}header button{padding:6px}article{padding:12px}b{font-size:22px}table{font-size:12px}.chart{gap:1%}}@media print{header,button{display:none}article{break-inside:avoid}}
+</style>
+<header><strong><i>◢</i> GrowthPilot</strong><nav id="nav"></nav></header>
+<main><section><div><small>淘宝样本　 /　电商用户行为与精细化运营　 ·　2017.11.25 — 12.03</small><h1 id="title"></h1></div><div id="filters"><select id="cat" onchange="render()"><option value="0">全部品类</option></select> <select id="win" onchange="render()"><option>1</option><option>6</option><option selected>24</option></select> 小时</div></section><div id="view"></div></main>
+<footer>数据取自 <a href="https://github.com/OrzPiggy/UserBehavior/blob/master/UserBehavior.csv">淘宝 UserBehavior 公开样本</a> · 非全站数据 · 北京时间 · 购买指 buy 事件，未提供价格与订单号。<br>首次均指样本内首次。浏览队列只纳入 11 月 25 日至 12 月 2 日入组的用户商品对，12 月 3 日保留观察。<button onclick="print()">打印 / 保存 PDF</button></footer>
+
+<style>
+body{padding-left:206px;background:#f3f6fb}header{position:fixed;inset:0 auto 0 0;width:206px;display:block;padding:30px 17px;background:#102344}strong{padding-left:8px}nav{margin-top:58px}nav button{display:flex;width:100%;gap:14px;align-items:center;margin:8px 0;padding:13px 16px;letter-spacing:1px}nav svg{width:19px;height:19px}header:after{content:"GROWTH ANALYTICS   /   03";position:absolute;bottom:32px;left:26px;color:#92a7ca;font-size:10px;letter-spacing:1px}
+main,footer{margin:30px auto;width:min(1200px,94%)}h1{margin-top:5px}article{box-shadow:0 3px 10px #21376505;border-radius:12px;padding:20px}b{letter-spacing:-.6px}aside{background:#e5eeff;border-left:4px solid #3769ed}article small{display:block}.grid article{position:relative}.grid article:before{content:"";position:absolute;right:18px;top:24px;width:9px;height:9px;border-radius:3px;background:#3866e8}.grid article:last-child:before{background:#10ab97}
+.pair{grid-template-columns:1fr 1.1fr}.plot{width:100%;display:block;margin:12px auto 0;max-height:245px}article section{margin:10px 0}.warn{color:#ab4907}input{width:100%}label{flex:1 1 115px}input,select{max-width:100%}td button{padding:5px;color:#315fe3}footer button{font-size:12px}h2 span{float:right;font-weight:400;color:#637692;font-size:12px}
+@media(max-width:1050px){body{padding:0}header{position:static;width:auto;display:flex;padding:10px 3%;justify-content:space-between}header:after{display:none}nav{display:flex;margin:0;gap:2px}nav button{margin:0;padding:8px;letter-spacing:0;white-space:nowrap}nav svg{display:none}}
+@media(max-width:800px){.pair{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:9px}nav{width:100%;justify-content:space-between}nav button{font-size:13px;width:auto;padding:6px 4px}article{padding:13px}.grid article:before{display:none}main{margin-top:16px}small{font-size:12px}aside{padding:12px}td,th{padding:8px 2px}select{padding:7px}table{font-size:12px}}
+@media print{body{padding:0}header{display:none}}
+</style>
+<style>.switch{margin-bottom:18px}.scroll{overflow:auto}.scroll table{min-width:630px}hr{border:0;border-top:1px solid #e1e8f0;margin-top:20px}
+@media(max-width:550px){nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{justify-content:center}.switch button{padding:7px}#impact{overflow:auto}#impact table{min-width:345px}}</style>
+<script>
+EMAIL_SCRIPT
+const [cube,groups,auc,coef,ap]=DATA_HERE,$=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),pct=(a,b=1)=>b?(100*a/b).toFixed(2)+'%':'—'
+let page=0,sel=0,audience=0,metric=0
+const tabs=['转化总览','行为分层','弃购预警','营销测算','运营方案','营销实验'],dates=['11/25','11/26','11/27','11/28','11/29','11/30','12/01','12/02'],names=['加购未买','收藏未加购未买','仅浏览','已购买'],actions=['购物车提醒与小额券实验','展示评价与使用场景','推荐相似品类','推荐关联商品与会员权益'],goals=['促进同商品购买','降低决策疑虑','促进商品探索','带动关联购买']
+Object.keys(cube).filter(Number).sort((a,b)=>cube[b].windows[24].path[0][0]-cube[a].windows[24].path[0][0]).forEach(k=>$('cat').add(new Option('品类 '+k,k)))
+function grid(a){return '<div class=grid>'+a.map(([t,n,s])=>'<article><small>'+t+'</small><b>'+n+'</b>'+s+'</article>').join('')+'</div>'}
+function table(a){return '<table>'+a.map((r,i)=>'<tr>'+r.map(v=>i?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')+'</table>'}
+function panel(title,s){return '<article><h2>'+title+'</h2>'+s+'</article>'}
+function bar(v){return '<div class=bar><div style="background:#3869ec;width:'+v+'%"></div></div>'}
+function line(vals,labels){
+ let lo=Math.min(0,...vals),hi=Math.max(0,...vals),x=i=>34+410*i/(vals.length-1),y=v=>170-135*(v-lo)/(hi-lo||1),pts=vals.map((v,i)=>x(i)+','+y(v)).join(' ')
+ return '<svg class=plot viewBox="0 0 480 210" fill="#526682" font-size="13" text-anchor="middle">'+[35,80,125,170].map(k=>'<path stroke="#e5ebf5" d="M20 '+k+'H460"/>').join('')+'<polygon points="34,'+y(0)+' '+pts+' 444,'+y(0)+'" fill="#eef4ff"/><path stroke="#9cadcb" stroke-dasharray="4 4" d="M20 '+y(0)+'H460"/><polyline points="'+pts+'" fill="none" stroke="#3268ec" stroke-width="3"/>'+vals.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4" fill="#3268ec"/><text x="'+x(i)+'" y="'+(y(v)-12)+'">'+(+v.toFixed(1))+'</text><text x="'+x(i)+'" y="200">'+labels[i]+'</text>').join('')+'</svg>'
+}
+function render(){
+ $('nav').innerHTML=tabs.map((v,i)=>'<button class="'+(i===page?'on':'')+'" onclick="page='+i+';render()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="'+['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5','M2 12h5l3-8 4 16 3-8h5','M3 3v18h18 M6 15l5-6 4 3 6-8','M4 3h16v18H4z M8 8h8 M8 12h8 M8 16h5','M8 2h8 M10 2v7L3 21h18L14 9V2 M7 15h10'][i]+'"/></svg>'+v+'</button>').join('')
+ $('title').innerText=tabs[page];$('filters').hidden=page===2||page===5
+ const heading=document.querySelector('main small'),footer=document.querySelector('footer')
+ if(!footer.dataset.original){footer.dataset.original=footer.innerHTML;heading.dataset.original=heading.innerText}
+ heading.innerText=page===5?'独立实验研究　 /　 MINE THAT DATA　 ·　2008':heading.dataset.original
+ footer.innerHTML=page===5?'<a href="https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html">Kevin Hillstrom · MineThatData</a>　独立于淘宝样本，无法据此估计淘宝发券收益。':footer.dataset.original
+ if(page===5)return emails()
+ let h=+$('win').value,d=cube[$('cat').value],{path,seg,days,hours}=d.windows[h],[[n,u],[c],[p],[b]]=path,m=audience=seg[sel][1],t=''
+ if(page===0){
+ t=grid([['浏览量 PV',fmt(d.pv),'入组期 UV　'+u],['首次浏览组合',fmt(n),'用户 × 商品'],['浏览后加购',fmt(c),'浏览加购率　'+pct(c,n)],['浏览后全部购买',fmt(b),'浏览购买率　'+pct(b,n)]])
+ t+='<aside><strong>'+pct(b-p,b)+'</strong>　'+(b?'购买组合中有 '+(b-p)+' / '+b+' 未观察到完整加购路径。建议并行跟踪浏览购买率，无法据此认定为直接购买。':'窗口内未观察到购买。')+'</aside>'
+ t+='<div class=pair>'+panel('同商品转化漏斗 <span>分段示意</span>',[['首次浏览',n,'起点'],['随后加购',c,pct(c,n)],['加购后购买',p,pct(p,c)]].map(([l,v,r],i)=>'<section><div style="width:44%;text-align:center;background:'+['#2858ce','#467bea','#138979'][i]+';color:white;padding:16px 0;clip-path:polygon('+i*10+'% 0,'+(100-i*10)+'% 0,'+(90-i*10)+'% 100%,'+(10+i*10)+'% 100%)">'+fmt(v)+'</div>'+l+'<em>'+r+'</em></section>').join('')+'<small>右侧为上步转化率 · 完整路径率 '+(100*p/n).toFixed(3)+'% · 严格按秒递增</small>')+panel('每日趋势 <span>按首次浏览日 · 组合数</span>','<select onchange="metric=+this.value;render()">'+['首次浏览','随后加购','加购后购买','全部购买'].map((v,i)=>'<option value='+i+(i===metric?' selected':'')+'>'+v+'</option>').join('')+'</select>'+line(days.map(x=>x[metric]),dates))+'</div>'
+ t+=panel('同商品路径 · 去重人数',table([['浏览人数','加购人数','加购后买','全部买'],path.map(x=>x[1])]))+'<br>'+panel('按首次浏览日拆解',table([['日期','浏览','加购','加购后买','全部买','购买率'],...days.map((x,i)=>[dates[i],...x,pct(x[3],x[0])])]))
+ }else if(page===1){
+ t='<aside>按组合互斥分层，购买优先于加购、收藏和浏览。同一人可能跨组，人数不能累加。点击策略进入方案。</aside>'+panel('行为与运营动作',table([['人群','组合数','去重人数','运营策略'],...seg.map(([v,k],i)=>[names[i],fmt(v),k+bar(100*k/u),'<button onclick="sel='+i+';page=4;render()">'+actions[i]+' →</button>'])]))+'<br>'+panel('首次浏览时段 · 北京时间',table([['时段','组合','加购率','购买率'],...hours.map(([v,a,l,z],i)=>[6*i+'–'+(6*i+6)+' 时',v,pct(a,v),pct(z,v)])]))
+ }else if(page===2){
+ t='<aside>固定全品类 · 从首次加购开始，无需先浏览。此后 24 小时没有购买同商品记为弃购。</aside>'+grid([['训练组合','2,119','11/25 – 11/28'],['验证组合','1,909','11/30 – 12/02'],['ROC AUC',auc,'时间外验证'],['购买 AP',pct(ap),'购买基准 '+pct(64,1909)]])+
+ panel('按预测弃购概率等分 · 实际弃购率 '+pct(1845,1909),table([['风险','组合','预测均值','实际弃购','人数'],...groups.map(([v,z,y,k],i)=>[['高','中','低'][i],v,pct(z),pct(y)+bar(100*y),k])]))+'<br>'+panel('逻辑回归系数 · 输入均取 log(1+x)',table([['加购小时','历史浏览','历史购买','同商品行为'],coef.map(x=>x.toFixed(3))])+'<p>历史仅取加购前 24 小时，首日历史不完整。11/29 隔离标签。控制其他特征后，同商品行为更多与较低弃购风险相关。</p>验证集仅 64 个购买组合。风险排序不能预测发券增量。')
+ }else{
+ t='<aside>目标人群　<select onchange="sel=+this.value;render()">'+names.map((x,i)=>'<option value='+i+' '+(i===sel?'selected':'')+'>'+x+'</option>').join('')+'</select>　'+m+' 人 · '+seg[sel][0]+' 个组合 · '+h+' 小时观察窗</aside>'
+ if(page===3)t+=panel('模拟假设 · 切换筛选后恢复默认','<section>'+['客单价 ¥','毛利率 %','自然购买率 %','活动购买率 %','券面额 ¥','触达成本/人 ¥','预算上限 ¥'].map((x,i)=>'<label>'+x+'<input id=q'+i+' type=number min=0 step=any oninput="calc()" value='+[150,40,3,5,8,0.1,500][i]+'></label>').join('')+'</section>')+'<div id=result></div>'
+ else t+=panel(actions[sel],'<p>'+['加购但未买','有收藏，无加购和购买','只有浏览','已出现购买'][sel]+' · '+goals[sel]+'。每人选一件目标商品，排除退订、重复触达及已完成目标动作的人。</p><aside>推送示例　'+['购物车里的商品还在，回来看看规格和配送时间吧。','收藏的商品，看看大家怎么评价。','还想逛逛？看看同类商品有哪些选择。','为你整理了搭配灵感，点开看看。'][sel]+'</aside><button onclick="page=3;render()">模拟发券预算 →</button>')+'<br>'+panel('随机实验草案 · 尚未实施','按用户随机等分。A 不触达，B 发送上述消息。B−A 估计消息增量。'+(sel===0?'C 同提醒加券，C−B 评估券的额外效果，C−A 评估整体方案。':'')+'<p>分组后 24 小时目标商品购买人数 / 全部分组人数，同时比较人均利润差。监控核销率、退款率和退订率。</p><em>假设 3% → 5%，双侧 5%、功效 80%，单次两组比较约需每组 1,506 人。多重比较需另校正。</em>')
+ }
+ $('view').innerHTML=t;if(page===3)calc()
+}
+function calc(){
+ let n=audience,a=Array.from({length:7},(_,i)=>$('q'+i).valueAsNumber),[v,g,b,p,c,k,l]=a,r=$('result')
+ if(a.some(x=>!Number.isFinite(x)||x<0||x>1e8)||Math.max(g,b,p)>100||c>v){r.innerText='请检查输入，金额限 0 至 1 亿，比例限 0 至 100%，券额不能超过客单价';return}
+ let margin=v*g/100,cost=n*(p*c/100+k),profit=x=>n*((p-b)*margin/100-p*x/100-k),gain=profit(c),y=x=>'¥'+x.toFixed(2),be=margin>c?(b*margin/100+k)/(margin-c):Infinity,xs=Array.from({length:6},(_,i)=>Math.min(v,Math.max(20,c*1.5))*i/5)
+ r.innerHTML=grid([['预计支出',y(cost),cost>l?'<span class=warn>超出预算</span>':'预算内'],['增量购买人数',(n*(p-b)/100).toFixed(2),'期望值'],['增量利润',y(gain),gain<0?'<span class=warn>预计亏损</span>':gain>0?'预计盈利':'持平'],['净 ROI',cost?pct(gain,cost):'—','增量利润 / 支出']])+panel('券额敏感性 · 横轴券额，纵轴增量利润（元）',line(xs.map(profit),xs.map(x=>+x.toFixed(2)))+'固定活动购买率 '+p+'%，不推断券额对购买意愿的影响。<aside>'+(n?be<=1?'盈亏平衡购买率 '+pct(be)+'，超过该值才有正利润。':'可行购买率内无法盈利。':'该人群为空。')+' 每人至多一单，活动购买均核券。预算仅比较期望支出，结果为模拟。</aside>')
+}
+render()
+</script></html>
